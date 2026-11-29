@@ -435,12 +435,14 @@ a:hover{ color: var(--accent-3) !important; }
 	.orb-ring.r3{ width: 165px; height: 165px; margin: -82.5px 0 0 -82.5px; }
 }
 
+#main{ max-width: 84rem; }
+
 /* ================= PROJECT GRID: two columns + middle orb ================= */
 #main > .posts{
 	display: grid;
 	grid-template-columns: minmax(0,1fr) 220px minmax(0,1fr);
-	gap: 2rem;
-	padding: 3rem 2rem;
+	gap: 1.5rem;
+	padding: 3rem 1.5rem;
 	align-items: start;
 }
 #main > .posts > div{
@@ -451,7 +453,7 @@ a:hover{ color: var(--accent-3) !important; }
 	gap: 2rem;
 }
 #main > .posts article{
-	padding: 2rem 2rem 2.25rem;
+	padding: 2.5rem 2.5rem 2.75rem;
 	margin: 0;
 	text-align: center;
 }
