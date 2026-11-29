@@ -434,3 +434,55 @@ a:hover{ color: var(--accent-3) !important; }
 	.orb-ring.r2{ width: 220px; height: 220px; margin: -110px 0 0 -110px; }
 	.orb-ring.r3{ width: 165px; height: 165px; margin: -82.5px 0 0 -82.5px; }
 }
+
+/* ================= PROJECT GRID: two columns + middle orb ================= */
+#main > .posts{
+	display: grid;
+	grid-template-columns: minmax(0,1fr) 220px minmax(0,1fr);
+	gap: 2rem;
+	padding: 3rem 2rem;
+	align-items: start;
+}
+#main > .posts > div{
+	width: auto;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+#main > .posts article{
+	padding: 2rem 2rem 2.25rem;
+	margin: 0;
+	text-align: center;
+}
+#main > .posts article header{ margin: 0 0 1.5rem 0; }
+#main > .posts article header h2{ margin: 0 0 1rem 0; line-height: 1.3; }
+#main > .posts article p,
+.post p{
+	text-align: center;
+	margin: 0 0 1.5rem 0;
+}
+#main > .posts article .image{ margin: 0 0 1.5rem 0; display: block; }
+#main > .posts article .actions{ margin: 0; justify-content: center; }
+article strong, .post strong{ color: var(--accent) !important; font-weight: 700; }
+
+/* middle column: 5 orbs stacked straight down */
+.orb-column{
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-around;
+}
+.orb-stage.orb-mini{ width: 220px; max-width: 220px; height: 220px; margin: 0; }
+.orb-stage.orb-mini .orb-float{ transform: scale(0.6); animation: orb-mini-bob 6s ease-in-out infinite; }
+.orb-stage.orb-mini:nth-child(even) .orb-float{ animation-delay: -3s; }
+@keyframes orb-mini-bob{
+	0%,100%{ transform: scale(0.6) translateY(0); }
+	50%{ transform: scale(0.6) translateY(-14px); }
+}
+
+@media screen and (max-width: 980px){
+	#main > .posts{ grid-template-columns: minmax(0,1fr); padding: 2rem 1rem; }
+	.orb-column{ display: none; }
+}
